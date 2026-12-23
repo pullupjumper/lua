@@ -59,6 +59,7 @@
   ":"
   ","
   "."
+  "?"
 ] @punctuation.delimiter
 
 ; Brackets
@@ -150,3 +151,69 @@
 (string) @string
 
 (escape_sequence) @string.escape
+
+; LuaLS Hover Syntax
+(hover_tag
+  kind: [
+    "local"
+    "global"
+    (identifier)
+  ] @attribute)
+
+(hover_declaration
+  name: (identifier) @variable)
+
+(hover_declaration
+  (hover_tag
+    kind: (identifier) @_kind
+    (#eq? @_kind "field"))
+  name: (identifier) @property)
+
+(hover_declaration
+  (hover_tag
+    kind: (identifier) @_kind
+    (#eq? @_kind "parameter"))
+  name: (identifier) @parameter)
+
+(hover_declaration
+  (hover_tag
+    kind: (identifier) @_kind
+    (#any-of? @_kind "class" "enum" "alias"))
+  name: (identifier) @type)
+
+(hover_field_name) @property
+
+(hover_table_field
+  name: (_) @property)
+
+(hover_function_signature
+  name: [
+    (identifier) @function.definition
+    (dot_index_expression
+      field: (identifier) @function.definition)
+  ])
+
+(hover_parameter
+  name: (identifier) @parameter)
+
+(hover_return
+  name: (identifier) @parameter)
+
+(hover_type_keyword) @keyword
+
+(hover_type_identifier) @type
+
+((hover_type_identifier) @type.builtin
+  (#any-of? @type.builtin
+    "string" "number" "integer" "boolean" "table" "function"
+    "thread" "userdata" "nil" "any" "unknown" "self"))
+
+(hover_return
+  "->" @operator)
+
+(hover_generic_args
+  [
+    "<"
+    ">"
+  ] @punctuation.bracket)
+
